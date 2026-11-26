@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saurabh Chavan Badminton Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f3f1;--ink:#151515;--purple:#9a3cff;--pink:#ff6fd0;--teal:#3fd9d0;--yellow:#ffd93b;--orange:#ff5a2e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+body{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px;
+background-image:linear-gradient(#15151526 1px,transparent 1px),linear-gradient(90deg,#15151526 1px,transparent 1px);background-size:64px 64px}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+/* blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(22px);z-index:0;animation:drift 9s ease-in-out infinite alternate}
+.b1{width:60vmax;height:60vmax;max-width:520px;max-height:520px;left:-18%;top:-10%;background:radial-gradient(circle at 40% 40%,var(--teal),transparent 70%)}
+.b2{width:55vmax;height:55vmax;max-width:480px;max-height:480px;right:-20%;bottom:-8%;background:radial-gradient(circle at 50% 50%,var(--pink),transparent 70%);animation-delay:-3s}
+.b3{width:40vmax;height:40vmax;max-width:340px;max-height:340px;right:-6%;top:6%;background:radial-gradient(circle,var(--orange),transparent 68%);animation-delay:-6s}
+@keyframes drift{to{transform:translate(30px,-40px) scale(1.15) rotate(20deg)}}
+/* smileys */
+.smile{position:fixed;z-index:1;width:clamp(70px,20vw,130px);aspect-ratio:1;border-radius:50%;
+background:radial-gradient(circle at 32% 28%,#fff8b8 0 8%,var(--yellow) 38%,#e8a800 100%);box-shadow:inset -8px -10px 18px #c9890066,0 14px 24px #0002;animation:bob 3.4s ease-in-out infinite}
+.smile svg{position:absolute;inset:0}
+.s1{left:-22px;bottom:14%}
+.s2{right:-18px;top:3%;animation-delay:-1.4s;transform:rotate(18deg)}
+.s3{width:clamp(46px,12vw,80px);left:8%;top:6%;animation-delay:-.7s;background:radial-gradient(circle at 32% 28%,#ffb0a0,var(--orange) 45%,#a21d00)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -18px}}
+/* flower */
+.flower{position:fixed;z-index:1;right:6%;bottom:22%;width:clamp(50px,13vw,90px);animation:spin 14s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+/* layout */
+main{position:relative;z-index:5;width:100%;max-width:440px;text-align:center}
+.pill{display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:700;font-size:.9rem;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}
+h1{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;font-size:clamp(3.4rem,17vw,5.6rem);line-height:.86;margin:22px 0 10px;letter-spacing:-.02em;color:#1d1d1d;
+text-shadow:0 0 1px #000,3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff;position:relative;animation:slam .9s cubic-bezier(.2,1.6,.4,1) both}
+h1 span{display:block;background:linear-gradient(100deg,#151515 35%,var(--purple) 55%,#151515 75%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(3px 3px 0 #fff);animation:sheen 4s ease-in-out infinite}
+@keyframes sheen{50%{background-position:-100% 0}}
+@keyframes slam{from{transform:scale(2.2) rotate(-8deg);opacity:0}}
+.sub{font-weight:700;font-size:1rem;margin:0 0 34px;background:#fffc;display:inline-block;padding:4px 12px;border-radius:8px}
+.links{display:grid;gap:18px}
+.btn{--c:var(--purple);position:relative;display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 18px;box-shadow:6px 6px 0 var(--ink);transition:transform .18s cubic-bezier(.3,1.8,.5,1),box-shadow .18s,background .2s;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:0;background:var(--c);transform:translateX(-101%);transition:transform .35s cubic-bezier(.7,0,.2,1);z-index:0}
+.btn>*{position:relative;z-index:1}
+.btn:hover,.btn:focus-visible,.btn.hot{transform:translate(-3px,-5px) rotate(-1.5deg) scale(1.03);box-shadow:10px 11px 0 var(--ink);outline:none}
+.btn:hover::before,.btn:focus-visible::before,.btn.hot::before{transform:none}
+.btn:active,.btn.press{transform:translate(4px,4px) scale(.98);box-shadow:2px 2px 0 var(--ink)}
+.ico{flex:none;width:54px;height:54px;border-radius:50%;background:var(--c);border:3px solid var(--ink);display:grid;place-items:center;transition:transform .4s}
+.btn:hover .ico,.btn.hot .ico{transform:rotate(360deg);background:#fff}
+.ico svg{width:28px;height:28px}
+.t{display:grid;line-height:1.1}
+.t b{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;font-size:1.3rem}
+.t small{font-weight:500;font-size:.85rem;margin-top:4px}
+.go{margin-left:auto;font-family:'Archivo Black',sans-serif;font-size:1.5rem}
+.w{--c:var(--purple)}.i{--c:var(--pink)}.g{--c:var(--teal)}
+.stars{letter-spacing:2px;color:#e8a800}
+/* pixel cursor */
+#cur{position:fixed;left:0;top:0;width:44px;z-index:60;pointer-events:none;transition:transform 1s cubic-bezier(.6,0,.2,1);filter:drop-shadow(3px 3px 0 #fff8)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="smile s1"><svg viewBox="0 0 100 100"><circle cx="34" cy="40" r="4.5" fill="#151515"/><circle cx="66" cy="40" r="4.5" fill="#151515"/><path d="M26 58q24 26 48 0" fill="none" stroke="#151515" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+<div class="smile s2"><svg viewBox="0 0 100 100"><circle cx="34" cy="40" r="4.5" fill="#151515"/><circle cx="66" cy="40" r="4.5" fill="#151515"/><path d="M26 58q24 26 48 0" fill="none" stroke="#151515" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+<div class="smile s3"><svg viewBox="0 0 100 100"><circle cx="34" cy="40" r="5" fill="#151515"/><circle cx="66" cy="40" r="5" fill="#151515"/><path d="M26 60q24 24 48 0" fill="none" stroke="#151515" stroke-width="5" stroke-linecap="round"/></svg></div>
+<svg class="flower" viewBox="0 0 100 100"><g fill="#ff6fd0" stroke="#151515" stroke-width="3"><circle cx="50" cy="22" r="17"/><circle cx="78" cy="42" r="17"/><circle cx="68" cy="75" r="17"/><circle cx="32" cy="75" r="17"/><circle cx="22" cy="42" r="17"/></g><circle cx="50" cy="52" r="12" fill="#ffd93b" stroke="#151515" stroke-width="3"/></svg>
+
+<main>
+  <div class="pill">Now enrolling ★ all ages</div>
+  <h1>SAURABH<span>CHAVAN</span></h1>
+  <p class="sub">Badminton Academy, Umbraj. Train hard. Play fast.</p>
+
+  <nav class="links">
+    <a class="btn w" id="link-site" href="https://softwarebot0987-svg.github.io/SAURABH-CHAVAN-BADMINTON-ACADEMY/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+      <span class="t"><b>Academy website</b><small>Courses, coaches, schedule</small></span><span class="go">↗</span>
+    </a>
+    <a class="btn i" id="link-insta" href="https://www.instagram.com/s_c_badminton_academy" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#151515"/></svg></span>
+      <span class="t"><b>Follow on Instagram</b><small>@s_c_badminton_academy</small></span><span class="go">↗</span>
+    </a>
+    <a class="btn g" id="link-review" href="https://www.google.com/search?q=saurabh+chavan+badminton+academy+umbraj+reviews" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="#ffd93b" stroke="#151515" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.2 6.3 20.3l1.1-6.3L2.8 9.5l6.4-.9z"/></svg></span>
+      <span class="t"><b>Google reviews</b><small><span class="stars">★★★★★</span> Read or leave one</small></span><span class="go">↗</span>
+    </a>
+  </nav>
+</main>
+
+<svg id="cur" viewBox="0 0 11 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#151515" d="M0 0h2v16H0zM2 2h2v2H2zM4 4h2v2H4zM6 6h2v2H6zM8 8h2v2H8zM2 12h2v2H2zM4 10h2v2H4zM6 12h2v4H6zM4 14h2v2H4z" opacity="0"/><path fill="#fff" stroke="#151515" stroke-width="1" d="M1 1v13l3-3 2.5 5 2-1-2.5-5H10z"/></svg>
+
+<script>
+(function(){
+  var cur=document.getElementById('cur'),btns=[].slice.call(document.querySelectorAll('.btn')),i=0,auto=true,timer;
+  function clear(){btns.forEach(function(b){b.classList.remove('hot','press')})}
+  function moveTo(b){
+    var r=b.getBoundingClientRect();
+    cur.style.transform='translate('+(r.left+r.width*0.72)+'px,'+(r.top+r.height*0.55)+'px)';
+  }
+  function step(){
+    if(!auto)return;
+    clear();var b=btns[i%btns.length];i++;
+    moveTo(b);
+    setTimeout(function(){if(auto){b.classList.add('hot')}},950);
+    setTimeout(function(){if(auto){b.classList.add('press')}},1500);
+    setTimeout(function(){b.classList.remove('press')},1700);
+  }
+  cur.style.transform='translate(-60px,-60px)';
+  setTimeout(function(){step();timer=setInterval(step,2600)},700);
+  // hand control to the real pointer
+  window.addEventListener('pointermove',function(e){
+    if(e.pointerType==='touch')return;
+    auto=false;clearInterval(timer);clear();
+    cur.style.transition='none';cur.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+  });
+  window.addEventListener('resize',function(){if(auto)moveTo(btns[(i+btns.length-1)%btns.length])});
+})();
+</script>
+</body>
+</html>
